@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV - Farel Ependi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080d18;
+    --panel: #101a2b;
+    --cyan: #00e5ff;
+    --blue: #147dff;
+    --white: #eaf6ff;
+    --gray: #9aafc5;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    padding: 40px 15px;
+}
+
+/* BACKGROUND EFFECT */
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: var(--blue);
+    filter: blur(180px);
+    opacity: .15;
+    top: -100px;
+    right: -100px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: var(--cyan);
+    filter: blur(180px);
+    opacity: .1;
+    bottom: -100px;
+    left: -100px;
+    z-index: -1;
+}
+
+/* MAIN CONTAINER */
+.cv-container {
+    max-width: 1050px;
+    margin: auto;
+    background: rgba(16, 26, 43, .95);
+    border: 1px solid rgba(0,229,255,.25);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 0 35px rgba(0,229,255,.08);
+}
+
+/* HEADER */
+.header {
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    background: linear-gradient(120deg, #101c30, #142a43);
+    border-bottom: 2px solid var(--cyan);
+}
+
+.profile-photo {
+    width: 210px;
+    height: 230px;
+    border: 2px solid var(--cyan);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,229,255,.25);
+    flex-shrink: 0;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Jika belum punya foto, ganti src dengan foto-profil.jpg */
+
+.header-info h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 35px;
+    color: var(--cyan);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.header-info .line {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+    margin: 15px 0;
+}
+
+.header-info h2 {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    color: var(--white);
+}
+
+.header-info p {
+    margin-top: 12px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* CONTENT */
+.content {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    padding: 40px;
+    gap: 35px;
+}
+
+.section {
+    margin-bottom: 35px;
+}
+
+.section h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--cyan);
+    padding-left: 12px;
+}
+
+.section p,
+.section li {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #c2d0df;
+}
+
+.section ul {
+    list-style: none;
+}
+
+.section ul li {
+    margin-bottom: 8px;
+}
+
+.section ul li::before {
+    content: "▹ ";
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+/* CONTACT */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+    font-size: 13px;
+    color: #c2d0df;
+    overflow-wrap: anywhere;
+}
+
+.contact-item span {
+    color: var(--cyan);
+    font-size: 19px;
+}
+
+/* SKILL BAR */
+.skill {
+    margin-bottom: 15px;
+}
+
+.skill-name {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.skill-bar {
+    height: 6px;
+    background: #26384d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-level {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    border-radius: 10px;
+}
+
+/* EXPERIENCE */
+.timeline-item {
+    border-left: 2px solid var(--cyan);
+    padding-left: 20px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+.timeline-item h4 {
+    font-size: 14px;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.timeline-item .date {
+    font-size: 11px;
+    color: var(--cyan);
+    margin-bottom: 8px;
+}
+
+/* TAG */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    font-size: 11px;
+    padding: 7px 12px;
+    border: 1px solid rgba(0,229,255,.4);
+    color: var(--cyan);
+    border-radius: 5px;
+    background: rgba(0,229,255,.05);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--gray);
+    font-size: 11px;
+    border-top: 1px solid rgba(0,229,255,.2);
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 700px) {
+    body {
+        padding: 15px 8px;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+        gap: 25px;
+    }
+
+    .profile-photo {
+        width: 170px;
+        height: 190px;
+    }
+
+    .header-info h1 {
+        font-size: 25px;
+    }
+
+    .header-info h2 {
+        font-size: 13px;
+        letter-spacing: 3px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 0;
+    }
+}
+
+/* PRINT */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .cv-container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    body::before,
+    body::after {
+        display: none;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cv-container">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="profile-photo">
+
+            <!-- MASUKKAN FOTO PROFIL DI SINI -->
+            <img src="foto-profil.jpg" alt="Foto Profil Farel Ependi">
+
+        </div>
+
+        <div class="header-info">
+
+            <h1>FAREL EPENDI</h1>
+
+            <div class="line"></div>
+
+            <h2>NETWORKING STUDENT</h2>
+
+            <p>
+                Mahasiswa | Computer Networking Enthusiast
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <!-- LEFT COLUMN -->
+        <aside>
+
+            <section class="section">
+
+                <h3>CONTACT</h3>
+
+                <div class="contact-item">
+                    <span>☎</span>
+                    +62 812-0000-0000
+                </div>
+
+                <div class="contact-item">
+                    <span>✉</span>
+                    adaanakjatuhdarilangitnagasaki@gmail.com
+                </div>
+
+                <div class="contact-item">
+                    <span>⌖</span>
+                    Indonesia
+                </div>
+
+            </section>
+
+
+            <section class="section">
+
+                <h3>ABOUT ME</h3>
+
+                <p>
+                    Saya adalah mahasiswa yang memiliki ketertarikan
+                    besar pada dunia teknologi informasi, khususnya
+                    jaringan komputer. Memiliki semangat belajar
+                    tinggi, mampu beradaptasi dengan teknologi baru,
+                    serta tertarik mengembangkan kemampuan dalam
+                    konfigurasi dan troubleshooting jaringan.
+                </p>
+
+            </section>
+
+
+            <section class="section">
+
+                <h3>SOFT SKILLS</h3>
+
+                <ul>
+                    <li>Problem Solving</li>
+                    <li>Critical Thinking</li>
+                    <li>Teamwork</li>
+                    <li>Communication</li>
+                    <li>Time Management</li>
+                    <li>Adaptability</li>
+                    <li>Creative Thinking</li>
+                </ul>
+
+            </section>
+
+
+            <section class="section">
+
+                <h3>LANGUAGES</h3>
+
+                <ul>
+                    <li>Bahasa Indonesia - Native</li>
+                    <li>English - Basic</li>
+                </ul>
+
+            </section>
+
+
+            <section class="section">
+
+                <h3>INTERESTS</h3>
+
+                <div class="tags">
+                    <span class="tag">Networking</span>
+                    <span class="tag">Cyber Security</span>
+                    <span class="tag">MikroTik</span>
+                    <span class="tag">IT Technology</span>
+                    <span class="tag">Linux</span>
+                </div>
+
+            </section>
+
+        </aside>
+
+
+        <!-- RIGHT COLUMN -->
+        <div>
+
+            <section class="section">
+
+                <h3>EDUCATION</h3>
+
+                <div class="timeline-item">
+
+                    <h4>Higher Education</h4>
+
+                    <div class="date">
+                        [Tahun Masuk] - Present
+                    </div>
+
+                    <p>
+                        Mahasiswa<br>
+                        [Nama Universitas / Kampus]<br>
+                        [Program Studi]
+                    </p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <h4>Senior High School</h4>
+
+                    <div class="date">
+                        [Tahun Masuk] - [Tahun Lulus]
+                    </div>
+
+                    <p>
+                        [Nama Sekolah Menengah Atas / Kejuruan]
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section class="section">
+
+                <h3>HARD SKILLS</h3>
+
+                <div class="skill">
+
+                    <div class="skill-name">
+                        <span>IP Addressing & Subnetting</span>
+                        <span>85%</span>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width:85%"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-name">
+                        <span>MikroTik RouterOS</span>
+                        <span>80%</span>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width:80%"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-name">
+                        <span>LAN & WLAN Configuration</span>
+                        <span>85%</span>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width:85%"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-name">
+                        <span>Routing & Switching</span>
+                        <span>70%</span>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width:70%"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-name">
+                        <span>DHCP, DNS & NAT</span>
+                        <span>80%</span>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width:80%"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-name">
+                        <span>Network Troubleshooting</span>
+                        <span>75%</span>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width:75%"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="section">
+
+                <h3>PROJECT EXPERIENCE</h3>
+
+                <div class="timeline-item">
+
+                    <h4>Network Configuration</h4>
+
+                    <div class="date">PERSONAL / ACADEMIC PROJECT</div>
+
+                    <p>
+                        Melakukan konfigurasi jaringan menggunakan
+                        MikroTik, meliputi IP Address, DHCP Server,
+                        DNS, NAT, Firewall, dan pengaturan bandwidth.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <h4>LAN Network Design</h4>
+
+                    <div class="date">NETWORKING PRACTICE</div>
+
+                    <p>
+                        Merancang jaringan LAN menggunakan topologi
+                        star, melakukan konfigurasi IP Address,
+                        subnetting, serta menghubungkan beberapa
+                        perangkat dalam satu jaringan.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <h4>Network Simulation</h4>
+
+                    <div class="date">LEARNING PROJECT</div>
+
+                    <p>
+                        Melakukan simulasi jaringan menggunakan
+                        Cisco Packet Tracer untuk memahami routing,
+                        switching, dan komunikasi antarperangkat.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section class="section">
+
+                <h3>TOOLS & TECHNOLOGIES</h3>
+
+                <div class="tags">
+                    <span class="tag">MikroTik</span>
+                    <span class="tag">Cisco Packet Tracer</span>
+                    <span class="tag">Winbox</span>
+                    <span class="tag">Windows</span>
+                    <span class="tag">Linux</span>
+                    <span class="tag">Wireshark</span>
+                    <span class="tag">TCP/IP</span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        FAREL EPENDI | FUTURE NETWORK ENGINEER
+    </footer>
+
+</div>
+
+</body>
+</html>
